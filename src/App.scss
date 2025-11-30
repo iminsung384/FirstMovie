@@ -1,0 +1,148 @@
+body {
+  margin: 0;
+}
+
+div {
+  box-sizing: border-box;
+}
+
+// 메인화면
+.main-container {
+  padding-top: 55px;
+  background-color: #eee;
+}
+
+//네브바
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.navbar-brand {
+  cursor: pointer;
+}
+
+.search-downbar {
+  position: absolute;
+  background-color: white;
+  width: 100%;
+  z-index: 1;
+  padding: 0; // ul padding 제거
+  margin: 0;  // ul margin 제거
+  border: 1px solid lightgrey;
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+  li {
+    list-style: none; // 기본 점 제거
+    margin: 0;
+    padding: 10px;
+    border-top: 1px solid lightgrey;
+  }
+}
+
+//메인화면 선반
+.main-shelf-bg{
+  background-color: black;
+  padding: 40px;
+  overflow: hidden;
+}
+
+.main-shelf {
+  display: flex;
+  align-items: center;
+}
+
+//카드
+.card-container {
+  padding-left: 35px;
+  padding-right: 35px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+
+  &.larger{
+    transform: scale(1.2);
+    transition: all 0.3s;
+  }
+}
+
+.card-info {
+  color: white;
+  text-align: center;
+  width: 200px;
+  white-space: normal;
+}
+
+//검색결과 화면
+
+.search-shelf {
+  padding-top: 60px;
+  padding-bottom: 60px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+//movieDetails
+
+.black-bg{
+  position: fixed;
+  
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.popup-modal {
+  position: inherit;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgb(27, 27, 27);
+  width: 50%;
+  height: 70%;
+  border-radius: 25px;
+  padding: 20px;
+  color: #eee;
+  z-index: 1;
+  display: flex;
+
+  
+  
+  img{
+    width: clamp(50%, 200px, 60%);
+    height: clamp(50%, 200px, 60%);
+    object-fit: contain;
+  }
+}
+
+.modal-title-overview {
+  text-align: center;
+  padding: 15px;
+  p{
+    padding-top: 6px;
+    font-size: clamp(16px, 1.5vw, 20px);
+    //최소 16px, 화면기준 4vw, 최대 40px
+    height: 50%;
+    text-align: left;
+    overflow: auto;
+    -ms-overflow-style: none;  /* IE, Edge */
+    scrollbar-width: none;     /* Firefox */
+  }
+
+  p::-webkit-scrollbar {
+  display: none;             /* Chrome, Safari, Edge(신버전) */
+  }
+}
+
+//애니메이션
+
+.fade-start{
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.fade-end {
+  opacity: 1;
+  transition: opacity 0.5s;
+}
